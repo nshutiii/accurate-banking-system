@@ -1,0 +1,68 @@
+Starting Database Inspection for 'accurate_banking_system_db'...
+Connected to: jdbc:postgresql://localhost:5432/accurate_banking_system_db
+User: postgres
+
+--- TABLES FOUND ---
+Table: accounts
+Table: customers
+Table: transactions
+Table: users
+
+--- TABLE DETAILS ---
+Schema for table: accounts
+  - account_id           (serial, 10)
+  - account_number       (varchar, 20)
+  - customer_id          (int4, 10)
+  - account_type         (varchar, 20)
+  - balance              (numeric, 15)
+  - currency             (varchar, 3)
+  - status               (varchar, 20)
+  - opened_at            (timestamp, 29)
+  - closed_at            (timestamp, 29)
+  - branch_code          (varchar, 10)
+  - interest_rate        (numeric, 5)
+  Row Count: 5
+
+Schema for table: customers
+  - customer_id          (serial, 10)
+  - first_name           (varchar, 50)
+  - last_name            (varchar, 50)
+  - date_of_birth        (date, 13)
+  - national_id          (varchar, 20)
+  - email                (varchar, 100)
+  - phone_number         (varchar, 20)
+  - address              (varchar, 255)
+  - city                 (varchar, 50)
+  - country              (varchar, 50)
+  - registered_at        (timestamp, 29)
+  - branch_code          (varchar, 10)
+  Row Count: 3
+
+Schema for table: transactions
+  - transaction_id       (serial, 10)
+  - account_id           (int4, 10)
+  - transaction_type     (varchar, 30)
+  - amount               (numeric, 15)
+  - balance_after        (numeric, 15)
+  - transaction_date     (timestamp, 29)
+  - description          (text, 2147483647)
+  - performed_by_user_id (int4, 10)
+  - status               (varchar, 20)
+  - related_account_id   (int4, 10)
+  - reference_number     (varchar, 50)
+  - branch_code          (varchar, 10)
+  Row Count: 12
+
+Schema for table: users
+  - user_id              (serial, 10)
+  - username             (varchar, 50)
+  - password_hash        (varchar, 255)
+  - role                 (varchar, 20)
+  - full_name            (varchar, 100)
+  - email                (varchar, 100)
+  - branch_code          (varchar, 10)
+  - created_at           (timestamp, 29)
+  - last_login           (timestamp, 29)
+  - is_active            (bool, 1)
+  Row Count: 17
+
