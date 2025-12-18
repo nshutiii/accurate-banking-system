@@ -90,7 +90,8 @@ public class DashboardView extends JFrame {
     panel.setPreferredSize(new Dimension(0, 60));
 
     // Left side - Welcome message
-    JLabel welcomeLabel = new JLabel("Welcome, " + currentUser.getFullName() + " (" + currentUser.getRole() + ")");
+    JLabel welcomeLabel =
+        new JLabel("Welcome, " + currentUser.getFullName() + " (" + currentUser.getRole() + ")");
     welcomeLabel.setFont(new Font("Arial", Font.BOLD, 16));
     welcomeLabel.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
     panel.add(welcomeLabel, BorderLayout.WEST);
@@ -111,14 +112,15 @@ public class DashboardView extends JFrame {
 
     // Table
     String[] columns = {
-        "Account ID", "Account Number", "Customer ID", "Type", "Balance", "Status", "Branch"
+      "Account ID", "Account Number", "Customer ID", "Type", "Balance", "Status", "Branch"
     };
-    accountTableModel = new DefaultTableModel(columns, 0) {
-      @Override
-      public boolean isCellEditable(int row, int column) {
-        return false;
-      }
-    };
+    accountTableModel =
+        new DefaultTableModel(columns, 0) {
+          @Override
+          public boolean isCellEditable(int row, int column) {
+            return false;
+          }
+        };
     accountTable = new JTable(accountTableModel);
     JScrollPane scrollPane = new JScrollPane(accountTable);
     panel.add(scrollPane, BorderLayout.CENTER);
@@ -304,20 +306,21 @@ public class DashboardView extends JFrame {
 
     // Table for customers
     String[] columns = {
-        "Customer ID",
-        "First Name",
-        "Last Name",
-        "National ID",
-        "Email",
-        "Phone Number",
-        "Branch Code"
+      "Customer ID",
+      "First Name",
+      "Last Name",
+      "National ID",
+      "Email",
+      "Phone Number",
+      "Branch Code"
     };
-    customerTableModel = new DefaultTableModel(columns, 0) {
-      @Override
-      public boolean isCellEditable(int row, int column) {
-        return false;
-      }
-    };
+    customerTableModel =
+        new DefaultTableModel(columns, 0) {
+          @Override
+          public boolean isCellEditable(int row, int column) {
+            return false;
+          }
+        };
     customerTable = new JTable(customerTableModel);
     JScrollPane scrollPane = new JScrollPane(customerTable);
     panel.add(scrollPane, BorderLayout.CENTER);
@@ -369,13 +372,13 @@ public class DashboardView extends JFrame {
 
     for (Account acc : accounts) {
       Object[] row = {
-          acc.getAccountId(),
-          acc.getAccountNumber(),
-          acc.getCustomerId(),
-          acc.getAccountType(),
-          acc.getBalance() + " " + acc.getCurrency(),
-          acc.getStatus(),
-          acc.getBranchCode()
+        acc.getAccountId(),
+        acc.getAccountNumber(),
+        acc.getCustomerId(),
+        acc.getAccountType(),
+        acc.getBalance() + " " + acc.getCurrency(),
+        acc.getStatus(),
+        acc.getBranchCode()
       };
       accountTableModel.addRow(row);
     }
@@ -387,13 +390,13 @@ public class DashboardView extends JFrame {
 
     for (Customer customer : customers) {
       Object[] row = {
-          customer.getCustomerId(),
-          customer.getFirstName(),
-          customer.getLastName(),
-          customer.getNationalId(),
-          customer.getEmail(),
-          customer.getPhoneNumber(),
-          customer.getBranchCode()
+        customer.getCustomerId(),
+        customer.getFirstName(),
+        customer.getLastName(),
+        customer.getNationalId(),
+        customer.getEmail(),
+        customer.getPhoneNumber(),
+        customer.getBranchCode()
       };
       customerTableModel.addRow(row);
     }
@@ -412,27 +415,28 @@ public class DashboardView extends JFrame {
 
     if (customerOpt.isPresent()) {
       Customer customer = customerOpt.get();
-      String details = String.format(
-          "Customer Details:\n\n"
-              + "Customer ID: %d\n"
-              + "Name: %s %s\n"
-              + "National ID: %s\n"
-              + "Email: %s\n"
-              + "Phone: %s\n"
-              + "Address: %s, %s, %s\n"
-              + "Branch: %s\n"
-              + "Registered At: %s",
-          customer.getCustomerId(),
-          customer.getFirstName(),
-          customer.getLastName(),
-          customer.getNationalId(),
-          customer.getEmail(),
-          customer.getPhoneNumber(),
-          customer.getAddress(),
-          customer.getCity(),
-          customer.getCountry(),
-          customer.getBranchCode(),
-          customer.getRegisteredAt());
+      String details =
+          String.format(
+              "Customer Details:\n\n"
+                  + "Customer ID: %d\n"
+                  + "Name: %s %s\n"
+                  + "National ID: %s\n"
+                  + "Email: %s\n"
+                  + "Phone: %s\n"
+                  + "Address: %s, %s, %s\n"
+                  + "Branch: %s\n"
+                  + "Registered At: %s",
+              customer.getCustomerId(),
+              customer.getFirstName(),
+              customer.getLastName(),
+              customer.getNationalId(),
+              customer.getEmail(),
+              customer.getPhoneNumber(),
+              customer.getAddress(),
+              customer.getCity(),
+              customer.getCountry(),
+              customer.getBranchCode(),
+              customer.getRegisteredAt());
 
       JOptionPane.showMessageDialog(
           this, details, "Customer Details", JOptionPane.INFORMATION_MESSAGE);
@@ -476,12 +480,13 @@ public class DashboardView extends JFrame {
     panel.add(new JLabel("Branch Code:"));
     panel.add(branchCodeField);
 
-    int result = JOptionPane.showConfirmDialog(
-        this,
-        panel,
-        "Add New Customer",
-        JOptionPane.OK_CANCEL_OPTION,
-        JOptionPane.PLAIN_MESSAGE);
+    int result =
+        JOptionPane.showConfirmDialog(
+            this,
+            panel,
+            "Add New Customer",
+            JOptionPane.OK_CANCEL_OPTION,
+            JOptionPane.PLAIN_MESSAGE);
 
     if (result == JOptionPane.OK_OPTION) {
       try {
@@ -558,12 +563,13 @@ public class DashboardView extends JFrame {
       panel.add(new JLabel("Branch Code:"));
       panel.add(branchCodeField);
 
-      int result = JOptionPane.showConfirmDialog(
-          this,
-          panel,
-          "Edit Customer",
-          JOptionPane.OK_CANCEL_OPTION,
-          JOptionPane.PLAIN_MESSAGE);
+      int result =
+          JOptionPane.showConfirmDialog(
+              this,
+              panel,
+              "Edit Customer",
+              JOptionPane.OK_CANCEL_OPTION,
+              JOptionPane.PLAIN_MESSAGE);
 
       if (result == JOptionPane.OK_OPTION) {
         try {
@@ -608,11 +614,12 @@ public class DashboardView extends JFrame {
     }
 
     Integer customerId = (Integer) customerTableModel.getValueAt(selectedRow, 0);
-    int confirm = JOptionPane.showConfirmDialog(
-        this,
-        "Are you sure you want to delete this customer?",
-        "Confirm Delete",
-        JOptionPane.YES_NO_OPTION);
+    int confirm =
+        JOptionPane.showConfirmDialog(
+            this,
+            "Are you sure you want to delete this customer?",
+            "Confirm Delete",
+            JOptionPane.YES_NO_OPTION);
 
     if (confirm == JOptionPane.YES_OPTION) {
       try {
@@ -636,13 +643,13 @@ public class DashboardView extends JFrame {
 
     for (Customer customer : customers) {
       Object[] row = {
-          customer.getCustomerId(),
-          customer.getFirstName(),
-          customer.getLastName(),
-          customer.getNationalId(),
-          customer.getEmail(),
-          customer.getPhoneNumber(),
-          customer.getBranchCode()
+        customer.getCustomerId(),
+        customer.getFirstName(),
+        customer.getLastName(),
+        customer.getNationalId(),
+        customer.getEmail(),
+        customer.getPhoneNumber(),
+        customer.getBranchCode()
       };
       customerTableModel.addRow(row);
     }
@@ -651,11 +658,12 @@ public class DashboardView extends JFrame {
   private void createAccountForCustomer() {
     JTextField customerIdField = new JTextField();
     String[] accountTypes = {
-        "SAVINGS", "CHECKING", "LOAN"
+      "SAVINGS", "CHECKING", "LOAN"
     }; // LOAN accounts are typically created via loan application
     JComboBox<String> accountTypeComboBox = new JComboBox<>(accountTypes);
     JTextField initialDepositField = new JTextField("0.00");
-    JTextField interestRateField = new JTextField("0.00"); // For SAVINGS, CHECKING; LOAN has its own rate
+    JTextField interestRateField =
+        new JTextField("0.00"); // For SAVINGS, CHECKING; LOAN has its own rate
 
     JPanel panel = new JPanel(new GridLayout(0, 2, 5, 5));
     panel.add(new JLabel("Customer ID:"));
@@ -667,12 +675,13 @@ public class DashboardView extends JFrame {
     panel.add(new JLabel("Interest Rate (%):"));
     panel.add(interestRateField);
 
-    int result = JOptionPane.showConfirmDialog(
-        this,
-        panel,
-        "Create New Account",
-        JOptionPane.OK_CANCEL_OPTION,
-        JOptionPane.PLAIN_MESSAGE);
+    int result =
+        JOptionPane.showConfirmDialog(
+            this,
+            panel,
+            "Create New Account",
+            JOptionPane.OK_CANCEL_OPTION,
+            JOptionPane.PLAIN_MESSAGE);
 
     if (result == JOptionPane.OK_OPTION) {
       try {
@@ -693,8 +702,9 @@ public class DashboardView extends JFrame {
         }
         String branchCode = customerOpt.get().getBranchCode();
 
-        Account newAccount = accountService.createAccount(
-            customerId, accountType, initialDeposit, branchCode, interestRate);
+        Account newAccount =
+            accountService.createAccount(
+                customerId, accountType, initialDeposit, branchCode, interestRate);
         JOptionPane.showMessageDialog(
             this,
             "Account created successfully!\nAccount Number: " + newAccount.getAccountNumber(),
@@ -736,25 +746,26 @@ public class DashboardView extends JFrame {
 
     if (accountOpt.isPresent()) {
       Account account = accountOpt.get();
-      String details = String.format(
-          "Account Details:\n\n"
-              + "Account ID: %d\n"
-              + "Account Number: %s\n"
-              + "Customer ID: %d\n"
-              + "Type: %s\n"
-              + "Balance: %s %s\n"
-              + "Status: %s\n"
-              + "Branch: %s\n"
-              + "Interest Rate: %s%%",
-          account.getAccountId(),
-          account.getAccountNumber(),
-          account.getCustomerId(),
-          account.getAccountType(),
-          account.getBalance(),
-          account.getCurrency(),
-          account.getStatus(),
-          account.getBranchCode(),
-          account.getInterestRate());
+      String details =
+          String.format(
+              "Account Details:\n\n"
+                  + "Account ID: %d\n"
+                  + "Account Number: %s\n"
+                  + "Customer ID: %d\n"
+                  + "Type: %s\n"
+                  + "Balance: %s %s\n"
+                  + "Status: %s\n"
+                  + "Branch: %s\n"
+                  + "Interest Rate: %s%%",
+              account.getAccountId(),
+              account.getAccountNumber(),
+              account.getCustomerId(),
+              account.getAccountType(),
+              account.getBalance(),
+              account.getCurrency(),
+              account.getStatus(),
+              account.getBranchCode(),
+              account.getInterestRate());
 
       JOptionPane.showMessageDialog(
           this, details, "Account Details", JOptionPane.INFORMATION_MESSAGE);
@@ -768,7 +779,8 @@ public class DashboardView extends JFrame {
       BigDecimal amount = new BigDecimal(amountField.getText().trim());
       String description = descField.getText().trim();
 
-      boolean success = transactionService.deposit(accountId, amount, description, currentUser.getUserId());
+      boolean success =
+          transactionService.deposit(accountId, amount, description, currentUser.getUserId());
 
       if (success) {
         JOptionPane.showMessageDialog(
@@ -804,7 +816,8 @@ public class DashboardView extends JFrame {
       BigDecimal amount = new BigDecimal(amountField.getText().trim());
       String description = descField.getText().trim();
 
-      boolean success = transactionService.withdraw(accountId, amount, description, currentUser.getUserId());
+      boolean success =
+          transactionService.withdraw(accountId, amount, description, currentUser.getUserId());
 
       if (success) {
         JOptionPane.showMessageDialog(
@@ -849,8 +862,9 @@ public class DashboardView extends JFrame {
       BigDecimal amount = new BigDecimal(amountField.getText().trim());
       String description = descField.getText().trim();
 
-      boolean success = transactionService.transfer(
-          fromAccountId, toAccountId, amount, description, currentUser.getUserId());
+      boolean success =
+          transactionService.transfer(
+              fromAccountId, toAccountId, amount, description, currentUser.getUserId());
 
       if (success) {
         JOptionPane.showMessageDialog(
@@ -887,17 +901,17 @@ public class DashboardView extends JFrame {
       Integer accountId = Integer.parseInt(accountIdField.getText().trim());
       List<Transaction> transactions = transactionService.getAccountTransactions(accountId);
 
-      String[] columns = { "ID", "Type", "Amount", "Balance After", "Date", "Status" };
+      String[] columns = {"ID", "Type", "Amount", "Balance After", "Date", "Status"};
       DefaultTableModel model = new DefaultTableModel(columns, 0);
 
       for (Transaction txn : transactions) {
         Object[] row = {
-            txn.getTransactionId(),
-            txn.getTransactionType(),
-            txn.getAmount(),
-            txn.getBalanceAfter(),
-            txn.getTransactionDate(),
-            txn.getStatus()
+          txn.getTransactionId(),
+          txn.getTransactionType(),
+          txn.getAmount(),
+          txn.getBalanceAfter(),
+          txn.getTransactionDate(),
+          txn.getStatus()
         };
         model.addRow(row);
       }
@@ -933,16 +947,18 @@ public class DashboardView extends JFrame {
 
       String message;
       if (eligible) {
-        message = String.format(
-            "Customer is ELIGIBLE for a loan of %s RWF\n\nMaximum loan amount: %s RWF",
-            loanAmount, maxLoan);
+        message =
+            String.format(
+                "Customer is ELIGIBLE for a loan of %s RWF\n\nMaximum loan amount: %s RWF",
+                loanAmount, maxLoan);
         JOptionPane.showMessageDialog(
             this, message, "Loan Eligibility - APPROVED", JOptionPane.INFORMATION_MESSAGE);
       } else {
-        message = String.format(
-            "Customer is NOT ELIGIBLE for a loan of %s RWF\n\nMaximum loan amount: %s RWF\n\n"
-                + "Requirements:\n- Minimum balance: 100,000 RWF\n- Maximum loan: 3x total balance",
-            loanAmount, maxLoan);
+        message =
+            String.format(
+                "Customer is NOT ELIGIBLE for a loan of %s RWF\n\nMaximum loan amount: %s RWF\n\n"
+                    + "Requirements:\n- Minimum balance: 100,000 RWF\n- Maximum loan: 3x total balance",
+                loanAmount, maxLoan);
         JOptionPane.showMessageDialog(
             this, message, "Loan Eligibility - DENIED", JOptionPane.WARNING_MESSAGE);
       }
@@ -958,19 +974,21 @@ public class DashboardView extends JFrame {
       BigDecimal loanAmount = new BigDecimal(loanAmountField.getText().trim());
       BigDecimal interestRate = new BigDecimal(interestRateField.getText().trim());
 
-      Account loanAccount = accountService.createLoanAccount(
-          customerId,
-          loanAmount,
-          currentUser.getBranchCode(),
-          interestRate,
-          currentUser.getUserId());
+      Account loanAccount =
+          accountService.createLoanAccount(
+              customerId,
+              loanAmount,
+              currentUser.getBranchCode(),
+              interestRate,
+              currentUser.getUserId());
 
-      String message = String.format(
-          "Loan approved and disbursed!\n\n"
-              + "Loan Account Number: %s\n"
-              + "Amount: %s RWF\n"
-              + "Interest Rate: %s%%",
-          loanAccount.getAccountNumber(), loanAmount, interestRate);
+      String message =
+          String.format(
+              "Loan approved and disbursed!\n\n"
+                  + "Loan Account Number: %s\n"
+                  + "Amount: %s RWF\n"
+                  + "Interest Rate: %s%%",
+              loanAccount.getAccountNumber(), loanAmount, interestRate);
 
       JOptionPane.showMessageDialog(
           this, message, "Loan Approved", JOptionPane.INFORMATION_MESSAGE);
@@ -993,7 +1011,8 @@ public class DashboardView extends JFrame {
       Integer loanAccountId = Integer.parseInt(loanAccIdField.getText().trim());
       BigDecimal paymentAmount = new BigDecimal(paymentAmountField.getText().trim());
 
-      boolean success = accountService.makeLoanPayment(loanAccountId, paymentAmount, currentUser.getUserId());
+      boolean success =
+          accountService.makeLoanPayment(loanAccountId, paymentAmount, currentUser.getUserId());
 
       if (success) {
         JOptionPane.showMessageDialog(
@@ -1014,8 +1033,9 @@ public class DashboardView extends JFrame {
   }
 
   private void logout() {
-    int choice = JOptionPane.showConfirmDialog(
-        this, "Are you sure you want to logout?", "Confirm Logout", JOptionPane.YES_NO_OPTION);
+    int choice =
+        JOptionPane.showConfirmDialog(
+            this, "Are you sure you want to logout?", "Confirm Logout", JOptionPane.YES_NO_OPTION);
     if (choice == JOptionPane.YES_OPTION) {
       this.dispose();
       LoginView loginView = new LoginView();

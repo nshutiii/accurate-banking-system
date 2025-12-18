@@ -1,5 +1,11 @@
 # Accurate Banking System
 
+## Why Docker? (Project Benefits)
+For this project, Docker provides three critical advantages:
+1.  **"It Works Everywhere"**: It eliminates the "it works on my machine" problem. The application runs exactly the same on your laptop, the professor's computer, or a cloud server, because the Java version and dependencies are packaged inside the container.
+2.  **Simplified Setup**: You don't need to ask someone to install Java 11, Maven, or set up environment variables. They just run `docker run`, and the entire verified environment launches.
+3.  **Isolation**: The banking app runs in its own isolated bubble, ensuring it doesn't conflict with other programs on the host machine.
+
 ## Architecture Diagrams
 
 ### System Architecture
